@@ -1,0 +1,79 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Bibliography (https://www.hansenlab.org/cv_bibliography_tex)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[
+  backend      = biber,
+  doi          = false,
+  giveninits   = false,
+  maxcitenames = 99,
+  maxbibnames  = 99,
+  isbn         = false,
+  url          = false,
+  sorting      = none
+]{biblatex}
+
+\renewbibmacro{in:}{}
+
+% Uncomment this if you need a final period for your entries and do not
+% want to place it manually.
+%
+% \DeclareCiteCommand{\fullcite}
+%   {\usebibmacro{prenote}}
+%   {\usedriver{}{\thefield{entrytype}}.}
+%   {\multicitedelim}
+%   {\usebibmacro{postnote}}
+
+\AtEveryBibitem{
+  \clearfield{month}
+  \clearfield{volume}
+  \clearfield{number}
+  \clearfield{pages}
+}
+\AtEveryBibitem{\clearname{editor}}
+\AtEveryCitekey{\clearname{editor}}
+\AtEveryBibitem{\clearlist{location}}
+\AtEveryCitekey{\clearlist{location}}
+
+\addbibresource{pub.bib}
+
+\renewcommand*{\mkbibcompletename}[1]{%
+  \ifitemannotation{highlight}
+    {\underline{#1}}
+    {#1}%
+  \ifitemannotation{first}
+    {\kern-0.05em\textsuperscript{$\ast$}}
+    {}%
+  \ifitemannotation{last}
+    {\textsuperscript{$\ddagger$}}
+    {}%
+}
+
+% Remove the year from the citation of the article in order to make the
+% display less cluttered.
+\renewbibmacro*{issue+date}{%
+  \setunit{\addcomma\space}
+    \iffieldundef{issue}
+      {\usebibmacro{date}}
+      {\printfield{issue}%
+       \setunit*{\addspace}%
+       \usebibmacro{date}%
+      }%
+  \newunit%
+}
+
+\renewbibmacro*{publisher+location+date}{%
+  \printlist{publisher}%
+  \setunit*{\addcomma\space}%
+  \printlist{location}%
+  \setunit*{\addcomma\space}%
+  \usebibmacro{date}%
+  \newunit%
+}
+
+% \DeclareFieldFormat[article]{journaltitle}{\upshape{#1}}
+% \DeclareFieldFormat[incollection, inproceedings]{booktitle}{\upshape{#1}}
+% \DeclareFieldFormat[article, incollection, inproceedings, misc, unpublished]{title}{\textit{#1}}
+\DeclareFieldFormat[article, incollection, inproceedings, misc, unpublished]{title}{\textbf{#1}}
+\DeclareFieldFormat[article]{journaltitle}{\color{blue}\textit{#1}}
+\DeclareFieldFormat[article]{author}{\color{blue}\textit{#1}}
